@@ -12,3 +12,8 @@ In this view, you can see all existing records and if you have write access, you
 
 In case you want to add a new DNS record, you can click tab `New / edit record` which looks like this:
 ![](http://petr.insw.cz/dns/dns3.png)
+
+In this dialog you can add new records, in first text field add name of record, **do not suffix it with zone name**. You can also choose own TTL and record type. In last text field is value of the record.
+
+Same view is used when modifying existing DNS record. You can also add multiple records at once using batch form:
+![](http://petr.insw.cz/dns/dns4.png)
