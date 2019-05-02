@@ -37,9 +37,9 @@ $g_auth_roles = [ 'devops' => [
                                    'test.domain.org' => 'r'
                                 ],
                   'test' => [
-                                       'test.domain.org' => 'rw'
+                                   'test.domain.org' => 'rw'
                             ]
-                 ];
+                ];
 
 $g_auth_roles_map = [
                                ///////// DEVOPS  ///////////
@@ -57,3 +57,5 @@ foreach ($g_auth_roles_map as $key => $value)
 ```
 
 Now, each user defined in `$g_auth_roles_map` will be allowed to login to DNS tool. Both users are members of role "readonly" which gives them read access to both zones, but they are only allowed to write into their own zone.
+
+**IMPORTANT** if you need to split access between zones, each zone must have own TSIG key. If you use same TSIG key for all zones, you will create a security hole, which can be used to modify zone that user is not allowed to.
