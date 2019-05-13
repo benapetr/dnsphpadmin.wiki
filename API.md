@@ -22,3 +22,7 @@ curl -X POST --insecure 'https://your-server/dns/api.php' -d 'action=is_logged' 
     "role": "root"
 }
 ```
+# List available zones
+```
+curl -X POST --insecure 'https://run-tools.homecredit.net/dns_dev/api.php' -d 'action=list_zones' -c cookies -b cookies
+```
