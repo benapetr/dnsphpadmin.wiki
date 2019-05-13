@@ -26,3 +26,22 @@ curl -X POST --insecure 'https://your-server/dns/api.php' -d 'action=is_logged' 
 ```
 curl -X POST --insecure 'https://your-server/dns/api.php' -d 'action=list_zones' -c cookies -b cookies
 ```
+
+# Manipulating DNS records
+## Display records
+```
+curl -X POST --insecure 'https://your-server/dns/api.php' -d 'action=list_records&zone=domain.org' -c cookies -b cookies
+```
+
+## Create a new record
+```
+curl -X POST --insecure 'https://your-server/dns/api.php' -d 'action=create_record&zone=domain.org&record=test&ttl=1&type=A&value=1.2.3.4' -c cookies -b cookies
+```
+
+## Delete a record
+When deleting a record, you need to provide all the details (value, TTL, etc.) - because it's possible to have multiple records with same name. Running delete with nsupdate without specifying all details would delete unspecified / random (probably first) record only from DNS server.
+
+For that reason you have to explicitly specify all details.
+```
+curl -X POST --insecure 'https://your-server/dns/api.php' -d 'action=delete_record&zone=domain.org&record=test&ttl=1&type=A&value=1.2.3.4' -c cookies -b cookies
+```
