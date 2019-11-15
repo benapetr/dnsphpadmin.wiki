@@ -39,6 +39,8 @@ curl -X POST --insecure 'https://your-server/dns/api.php' -d 'action=list_record
 ## Create a new record
 ```
 curl -X POST --insecure 'https://your-server/dns/api.php' -d 'action=create_record&zone=domain.org&record=test&ttl=1&type=A&value=1.2.3.4' -c cookies -b cookies
+Since version 1.6.0 you can also do this:
+curl -X POST --insecure 'https://your-server/dns/api.php' -d 'action=create_record&record=test.domain.org&ttl=1&type=A&value=1.2.3.4' -c cookies -b cookies
 ```
 
 ## Delete a record
@@ -47,4 +49,5 @@ When deleting a record, you need to provide all the details (value, TTL, etc.) -
 For that reason you have to explicitly specify all details.
 ```
 curl -X POST --insecure 'https://your-server/dns/api.php' -d 'action=delete_record&zone=domain.org&record=test&ttl=1&type=A&value=1.2.3.4' -c cookies -b cookies
+Since version 1.6.0 parameter zone doesn't need to be specified, you can provide record in form of FQDN instead
 ```
