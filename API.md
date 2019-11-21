@@ -31,12 +31,19 @@ curl -X POST --insecure 'https://your-server/dns/api.php' -d 'action=list_zones'
 ```
 
 # Manipulating DNS records
-## Display records
+## Display all records in a zone
 ```
 curl -X POST --insecure 'https://your-server/dns/api.php' -d 'action=list_records&zone=domain.org' -c cookies -b cookies
 ```
 
+## Display single record
+```
+curl -X POST --insecure 'https://your-server/dns/api.php' -d 'action=get_record&record=test.domain.org' -c cookies -b cookies
+```
+
 ## Create a new record
+In versions older than 1.6 you had to explicitly specify which zone you want to work in, since 1.6 this parameter is optional and if not provided, DNS tool will automatically lookup the name of correct zone from its configuration. You can still provide zone name in case that you want to modify records in parent zone, that are hidden by subzone (for example when you create a subzone and you need to delete all subzone records in parent zone).
+
 ```
 curl -X POST --insecure 'https://your-server/dns/api.php' -d 'action=create_record&zone=domain.org&record=test&ttl=1&type=A&value=1.2.3.4' -c cookies -b cookies
 Since version 1.6.0 you can also do this:
