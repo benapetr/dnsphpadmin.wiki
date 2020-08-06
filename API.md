@@ -14,7 +14,9 @@ curl -X POST --insecure 'https://your-server/dns/api.php' -d 'action=login_token
 ```
 
 ## Tokens
-DNS tool supports login concept of tokens. These are shared secrets that are known by user and server, working in similar way to TSIG keys. User provides the secret to authenticate themselves. These secrets are stored in `$g_api_tokens` and can be used in `$g_auth_roles_map` instead of username in order to map roles to them.
+DNS tool supports login concept of tokens. These are shared secrets that are known by user and server, working in similar way to TSIG keys. User provides the secret to authenticate themselves. These secrets are stored in `$g_api_tokens` and can be used in `$g_auth_roles_map` instead of username in order to map roles to them. It's generally not recommended to use tokens for production systems as the security provided by them is very weak and because they have to be stored in plain text in configuration files.
+
+Tokens can also contain underscore as username separator, so that if you create a token `username_secretstring` you will only see "username" as name of user in audit logs, hiding the secret part of token.
 
 # Check if you are logged in
 ```
