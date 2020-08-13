@@ -57,6 +57,24 @@ When deleting a record, you need to provide all the details (value, TTL, etc.) -
 
 For that reason you have to explicitly specify all details.
 ```
-curl -X POST --insecure 'https://your-server/dns/api.php' -d 'action=delete_record&zone=domain.org&record=test&ttl=1&type=A&value=1.2.3.4' -c cookies -b cookies
+curl -X POST --insecure 'https://your-server/dns/api.php' -d 'action=delete_record&record=test.domain.org&ttl=1&type=A&value=1.2.3.4' -c cookies -b cookies
 Since version 1.6.0 parameter zone doesn't need to be specified, you can provide record in form of FQDN instead
+```
+
+## Replace a record
+Unlike calling 2 separate calls to delete and create a record, you can take advantage or replace_record in order to perform change in a single nsupdate transaction - that way you can ensure that there will be no moment of record absence. This is a recommended way to change DNS records and it behaves identically to "edit record" function available in UI
+
+To replace a record you must provide its current FQDN (or key + zone) and type. All other values are optional, for example if you want to rename the key, you don't have to provide the value (provided there is only 1 unique key, not multiple same keys, for example used in round-robin setup), or if you want to replace the value, you don't need to provide new key name, as it remains the same.
+
+When changing record you can change following:
+
+* Key name (within same zone - cross-zone operations are not supported, for that you have to use 2 individual API calls)
+* Record type
+* Record TTL
+* Record value
+
+You can also request to automatically modify associated PTR records, this option only works if new or old (or both) types of record are A records.
+
+```
+curl -X POST --insecure 'https://your-server/dns/api.php' -d 'action=replace_record&record=test.domain.org&ttl=1&type=A&new_value=0.0.0.0&ptr=true' -c cookies -b cookies
 ```
