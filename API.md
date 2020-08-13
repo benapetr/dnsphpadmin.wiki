@@ -64,7 +64,7 @@ Since version 1.6.0 parameter zone doesn't need to be specified, you can provide
 ## Replace a record
 Unlike calling 2 separate calls to delete and create a record, you can take advantage of replace_record in order to perform change in a single nsupdate transaction - that way you can ensure that there will be no moment of record absence. This is a recommended way to change DNS records and it behaves identically to "edit record" function available in UI
 
-To replace a record you must provide its current FQDN (or key + zone) and type. All other values are optional, for example if you want to rename the key, you don't have to provide the value (provided there is only 1 unique key, not multiple same keys, for example used in round-robin setup), or if you want to replace the value, you don't need to provide new key name, as it remains the same.
+To replace a record you must provide its current FQDN (or key + zone), type, TTL and new value. All other values are optional, for example if you want to rename the key, you don't have to provide the value (provided there is only 1 unique key, not multiple same keys, for example used in round-robin setup), or if you want to replace the value, you don't need to provide new key name, as it remains the same.
 
 When changing record you can change following:
 
