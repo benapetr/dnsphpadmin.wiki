@@ -5,7 +5,18 @@ In order to enable api, you need to edit your config file and put `$g_api_enable
 Some API allow GET method, but most of them need be sent via POST, here are some examples using curl
 
 Cookies must be operational for user sessions to work. --insecure option is useful in case you are using self-signed or untrusted certificate.
-# Login
+# Login (username)
+Note: This works only if you configured LDAP / AD login
+```
+curl -X POST --insecure 'https://your-server/dns/api.php' -d 'action=login&loginUsername=user&loginPassword=encoded_password' -c cookies -b cookies
+{
+    "result": "success"
+}
+```
+
+Encoded password is URL encoded, this encoding is only needed when you use special characters in password.
+
+# Login (token)
 ```
 curl -X POST --insecure 'https://your-server/dns/api.php' -d 'action=login_token&token=test'  -c cookies -b cookies
 {
