@@ -4,13 +4,22 @@ In order to enable api, you need to edit your config file and put `$g_api_enable
 
 Some API allow GET method, but most of them need be sent via POST, here are some examples using curl
 
-Cookies must be operational for user sessions to work. --insecure option is useful in case you are using self-signed or untrusted certificate.
+For versions older than 2.x cookies must be operational for user sessions to work. Since 2.x you can also just pass the session_id you receive as Bearer token --insecure option is useful in case you are using self-signed or untrusted certificate.
 # Login (username)
-Note: This works only if you configured LDAP / AD login
+Note: This works only if you configured LDAP / AD or file login
 ```
+curl -X POST --insecure 'https://your-server/dns/api.php' -d 'action=login&loginUsername=user&loginPassword=encoded_password'
+{
+    "result": "success",
+    "session_id": "0hp07usobr22qtbojeup8xe5a6"
+}
+
+OR using cookies (no need to record session id in that case):
+
 curl -X POST --insecure 'https://your-server/dns/api.php' -d 'action=login&loginUsername=user&loginPassword=encoded_password' -c cookies -b cookies
 {
-    "result": "success"
+    "result": "success",
+    "session_id": "0hp07usobr22qtbojeup8xe5a6"
 }
 ```
 
@@ -18,9 +27,10 @@ Encoded password is URL encoded, this encoding is only needed when you use speci
 
 # Login (token)
 ```
-curl -X POST --insecure 'https://your-server/dns/api.php' -d 'action=login_token&token=test'  -c cookies -b cookies
+curl -X POST --insecure 'https://your-server/dns/api.php' -d 'action=login_token&token=test'
 {
-    "result": "success"
+    "result": "success",
+    "session_id": "0hp07usobr22qtbojeup8xe5a6"
 }
 ```
 
@@ -31,6 +41,17 @@ Tokens can also contain underscore as username separator, so that if you create 
 
 # Check if you are logged in
 ```
+using authorization token (received from login)
+
+curl https://your-server/dns/api.php?action=is_logged -H "Authorization: Bearer sn05217eohn7qgqidd0tl49p4q"
+{
+    "is_logged": true,
+    "user": "test",
+    "role": "root"
+}
+
+or using cookies
+
 curl -X POST --insecure 'https://your-server/dns/api.php' -d 'action=is_logged' -c cookies -b cookies
 {
     "is_logged": true,
@@ -40,17 +61,29 @@ curl -X POST --insecure 'https://your-server/dns/api.php' -d 'action=is_logged' 
 ```
 # List available zones
 ```
+curl -X POST --insecure 'https://your-server/dns/api.php' -d 'action=list_zones' -H "Authorization: Bearer sn05217eohn7qgqidd0tl49p4q"
+
+or
+
 curl -X POST --insecure 'https://your-server/dns/api.php' -d 'action=list_zones' -c cookies -b cookies
 ```
 
 # Manipulating DNS records
 ## Display all records in a zone
 ```
+curl -X POST --insecure 'https://your-server/dns/api.php' -d 'action=list_records&zone=domain.org' -H "Authorization: Bearer sn05217eohn7qgqidd0tl49p4q"
+
+or
+
 curl -X POST --insecure 'https://your-server/dns/api.php' -d 'action=list_records&zone=domain.org' -c cookies -b cookies
 ```
 
 ## Display single record
 ```
+curl -X POST --insecure 'https://your-server/dns/api.php' -d 'action=get_record&record=test.domain.org' -H "Authorization: Bearer sn05217eohn7qgqidd0tl49p4q"
+
+or
+
 curl -X POST --insecure 'https://your-server/dns/api.php' -d 'action=get_record&record=test.domain.org' -c cookies -b cookies
 ```
 
