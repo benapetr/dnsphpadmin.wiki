@@ -14,6 +14,8 @@ systemctl enable --now memcached
 cd /tmp
 wget https://github.com/benapetr/dnsphpadmin/releases/download/2.0.1/dnsphpadmin_2.0.1.tar.gz
 
+tar -xf dnsphpadmin_2.0.1.tar.gz
+
 # Move to your http root
 mv dnsphpadmin_2.0.1 /var/www/html/dns
 cd /var/www/html/dns
