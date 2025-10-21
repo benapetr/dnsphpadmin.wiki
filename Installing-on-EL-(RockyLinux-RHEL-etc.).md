@@ -4,6 +4,7 @@
 
 ```
 dnf install wget nginx php-cli php-common php-fpm php-pecl-memcache php-pecl-memcached php-ldap php-process php-xml memcached
+systemctl enable --now memcached
 ```
 
 ## Installation
